@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "María",
+    "lastMessage": "¡Hola! ¿Qué tal estás?",
+    "time": "10:30",
+    "avatar": "M"
+  },
+  {
+    "id": 2,
+    "name": "Juan",
+    "lastMessage": "Luego te paso los apuntes de DAW.",
+    "time": "Ayer",
+    "avatar": "J"
+  },
+  {
+    "id": 3,
+    "name": "Profe React",
+    "lastMessage": "No te olvides de usar useRef.",
+    "time": "Lunes",
+    "avatar": "P"
+  },
+  {
+    "id": 4,
+    "name": "Carlos",
+    "lastMessage": "Jajaja, buenísimo",
+    "time": "Domingo",
+    "avatar": "C"
+  }
+]
