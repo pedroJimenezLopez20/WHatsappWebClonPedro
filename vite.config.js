@@ -5,6 +5,7 @@ import svgr from "vite-plugin-svgr"
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/clase_react/',
   darkMode: 'class',
   plugins: [
     tailwindcss(), react(), svgr()
