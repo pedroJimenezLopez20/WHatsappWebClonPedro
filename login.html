@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <style>
+    body {
+      background-color: #f0f2f5;
+      color: #111b21;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    div {
+      background-color: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      color: #008069;
+      margin-bottom: 20px;
+    }
+
+    input {
+      display: block;
+      width: 250px;
+      padding: 8px;
+      margin-bottom: 12px;
+      background-color: #f0f2f5;
+      border: 1px solid #d1d7db;
+      color: #111b21;
+      border-radius: 4px;
+    }
+
+    button {
+      background-color: #00a884;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    p {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h2>WhatsApp</h2>
+    <form id="form">
+      <input type="text" id="usuario" placeholder="Usuario" />
+      <input type="password" id="contrasena" placeholder="Contraseña" />
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="error"></p>
+  </div>
+
+  <script>
+    document.getElementById('form').addEventListener('submit', function(e) {
+      e.preventDefault()
+
+      var usuario = document.getElementById('usuario').value
+      var contrasena = document.getElementById('contrasena').value
+
+      if (usuario === 'paco' && contrasena === 'paco1234') {
+        sessionStorage.setItem('access_token', 'token_paco_1234')
+        window.location.href = './'
+      } else {
+        document.getElementById('error').textContent = 'Usuario o contraseña incorrectos'
+      }
+    })
+  </script>
+</body>
+</html>
