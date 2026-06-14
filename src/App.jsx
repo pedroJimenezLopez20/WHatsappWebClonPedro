@@ -1,29 +1,35 @@
-import { useState } from "react";
-import ChatList from "./componentes/ChatList";
-import ChatWindow from "./componentes/ChatWindow";
+import { useState, useEffect } from 'react'
+import PanelIzquierdo from './components/PanelIzquierdo'
+import PanelDerecho from './components/PanelDerecho'
+import { getContactos } from './supabase'
 
 function App() {
-  const [selectedChat, setSelectedChat] = useState(null);
+  const [contactos, setContactos] = useState([])
+  const [contactoActivo, setContactoActivo] = useState(null)
 
-  function handleLogout() {
-    sessionStorage.removeItem("access_token");
-    window.location.href = "login.html";
+  useEffect(() => {
+    getContactos().then(function(datos) {
+      setContactos(datos)
+      setContactoActivo(datos[0])
+    })
+  }, [])
+
+  if (contactos.length === 0) {
+    return <div className="flex h-screen items-center justify-center bg-[#111b21] text-white">Cargando...</div>
   }
 
   return (
-    <div className="app-container">
-      <div className="sidebar">
-        <div className="sidebar-header">
-          <div className="profile-avatar">YO</div>
-          <button className="logout-btn" onClick={handleLogout}>Cerrar Sesión</button>
-        </div>
-        <ChatList onSelectChat={setSelectedChat} />
-      </div>
-      <div className="main-content">
-        <ChatWindow chat={selectedChat} />
+    <div className="flex h-screen bg-[#111b21]">
+      <div className="flex w-full max-w-[1400px] mx-auto shadow-2xl">
+        <PanelIzquierdo
+          contactos={contactos}
+          contactoActivo={contactoActivo}
+          onSeleccionar={setContactoActivo}
+        />
+        <PanelDerecho contacto={contactoActivo} />
       </div>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
